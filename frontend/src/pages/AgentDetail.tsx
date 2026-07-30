@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useAtlas } from "../hooks/useAtlas";
 import type { NetworkData, LoginData, FirewallData } from "../hooks/useAtlas";
 
@@ -1338,11 +1339,15 @@ function LiveLoginTab() {
 }
 
 interface Props {
-  agentId: string;
-  onBack: () => void;
+  agentId?: string;
+  onBack?: () => void;
 }
 
-export default function AgentDetail({ agentId, onBack }: Props) {
+export default function AgentDetail({ agentId: propAgentId, onBack }: Props) {
+  const params = useParams<{ agentId: string }>();
+  const navigate = useNavigate();
+  const agentId = propAgentId ?? params.agentId ?? "";
+  const handleBack = onBack ?? (() => navigate("/agents"));
   const { approveIncident, resolveIncident } = useAtlas();
   const isNetworkAgent  = agentId === "network_monitor";
   const isLoginAgent    = agentId === "login_monitor";
@@ -1399,7 +1404,7 @@ export default function AgentDetail({ agentId, onBack }: Props) {
 
       {/* Back + header */}
       <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
-        <button className="btn neo-flat" onClick={onBack}
+        <button className="btn neo-flat" onClick={handleBack}
           style={{ padding: "9px 14px", display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

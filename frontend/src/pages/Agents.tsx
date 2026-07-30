@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { useAtlas } from "../hooks/useAtlas";
 import type { NetworkData, LoginData } from "../hooks/useAtlas";
-import AgentDetail from "./AgentDetail";
+import { useNavigate } from "react-router-dom";
 
 const AGENT_GRADS: Record<string, [string, string]> = {
   firewall:           ["#3d63e6", "#1f3aa8"],
@@ -99,12 +98,8 @@ const LIVE_DATA_AGENTS: Record<string, (nd: NetworkData | null, ld: LoginData | 
 
 export default function Agents() {
   const { state, machine, networkData, loginData } = useAtlas();
-  const [selected, setSelected] = useState<string | null>(null);
+  const navigate = useNavigate();
   const myHostname = machine?.hostname ?? "this machine";
-
-  if (selected) {
-    return <AgentDetail agentId={selected} onBack={() => setSelected(null)} />;
-  }
 
   // Backend already filters to real_capture only; use all agent_actions
   const realActions = state.agent_actions;
@@ -177,7 +172,7 @@ export default function Agents() {
           return (
             <div key={id}
               className={`agent-card neo${isActive ? " is-active" : ""}`}
-              onClick={() => setSelected(id)}
+              onClick={() => navigate(`/agents/${id}`)}
               style={{ cursor: "pointer" }}
             >
               {/* Header */}

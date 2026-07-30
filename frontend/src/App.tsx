@@ -4,6 +4,7 @@ import { useAtlas } from "./hooks/useAtlas";
 import Overview       from "./pages/Overview";
 import Incidents      from "./pages/Incidents";
 import Agents         from "./pages/Agents";
+import AgentDetail    from "./pages/AgentDetail";
 import Intelligence   from "./pages/Intelligence";
 import Voice          from "./pages/Voice";
 import NetworkMonitor from "./pages/NetworkMonitor";
@@ -300,6 +301,7 @@ export default function App() {
             <Route path="/"             element={<Overview />} />
             <Route path="/incidents"    element={<Incidents />} />
             <Route path="/agents"       element={<Agents />} />
+            <Route path="/agents/:agentId" element={<AgentDetail />} />
             <Route path="/network"      element={<NetworkMonitor />} />
             <Route path="/intelligence" element={<Intelligence />} />
             <Route path="/voice"        element={<Voice />} />
