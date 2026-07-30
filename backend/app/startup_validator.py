@@ -68,6 +68,7 @@ def validate(check_connections: bool = True):
     - check_connections=True  : also pings Supabase + NVIDIA (adds ~1-2s to startup)
     - check_connections=False : env-only check (faster, for unit tests)
     Raises SystemExit(1) if any required check fails.
+    On cloud deployments (ATLAS_CLOUD=1 or no .env file), skips connection checks.
     """
     print("[ATLAS] Running startup validation…")
     errors: list[str] = []
@@ -75,8 +76,9 @@ def validate(check_connections: bool = True):
     # 1. Required env vars
     errors += _check_env()
 
-    # 2. Live connection checks (skippable for tests)
-    if check_connections and not errors:
+    # 2. Live connection checks — skip on cloud or if env vars are missing
+    is_cloud = os.environ.get("ATLAS_CLOUD", "").strip() == "1"
+    if check_connections and not errors and not is_cloud:
         errors += _check_supabase()
         errors += _check_nvidia()
 

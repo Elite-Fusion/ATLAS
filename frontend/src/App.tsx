@@ -321,7 +321,7 @@ function Settings() {
   const [purging, setPurging]   = useState(false);
 
   const applyPostureInterval = async () => {
-    const res = await fetch("http://localhost:8000/settings/posture-interval", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/settings/posture-interval`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ interval_seconds: postureInterval }),
     });
@@ -331,7 +331,7 @@ function Settings() {
   };
 
   const applyThreshold = async () => {
-    const res = await fetch("http://localhost:8000/settings/repeat-offender-threshold", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/settings/repeat-offender-threshold`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ threshold }),
     });
@@ -342,7 +342,7 @@ function Settings() {
 
   const clearAll = async () => {
     setClearing(true);
-    const res = await fetch("http://localhost:8000/incidents/clear-all", { method: "DELETE" });
+    const res = await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/incidents/clear-all`, { method: "DELETE" });
     setClearing(false);
     if (res.ok) {
       addToast({ type: "success", title: "All data cleared", message: "Fresh start" });
@@ -354,7 +354,7 @@ function Settings() {
 
   const purgeForeign = async () => {
     setPurging(true);
-    const res = await fetch("http://localhost:8000/incidents/purge-foreign", { method: "POST" });
+    const res = await fetch(`${import.meta.env.VITE_API_URL ?? "http://localhost:8000"}/incidents/purge-foreign`, { method: "POST" });
     setPurging(false);
     if (res.ok) {
       const d = await res.json();

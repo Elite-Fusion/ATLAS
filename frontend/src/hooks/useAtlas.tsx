@@ -3,8 +3,8 @@ import {
   useCallback, type ReactNode,
 } from "react";
 
-const API = "http://localhost:8000";
-const WS  = "ws://localhost:8000/ws";
+const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+const WS  = (import.meta.env.VITE_API_URL ?? "http://localhost:8000").replace(/^http/, "ws") + "/ws";
 const API_KEY = import.meta.env.VITE_API_KEY as string | undefined;
 const authHeaders = (): Record<string, string> =>
   API_KEY ? { "X-API-Key": API_KEY } : {};

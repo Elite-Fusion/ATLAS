@@ -211,12 +211,16 @@ def _run_login_monitor():
 async def startup():
     global _main_loop
     _main_loop = asyncio.get_running_loop()
-    t = threading.Thread(target=_run_pipeline, daemon=True)
-    t.start()
-    print("[ATLAS] Pipeline thread started.")
-    lm = threading.Thread(target=_run_login_monitor, daemon=True)
-    lm.start()
-    print("[ATLAS] Login Monitor thread started.")
+    import platform
+    if platform.system() == "Windows":
+        t = threading.Thread(target=_run_pipeline, daemon=True)
+        t.start()
+        print("[ATLAS] Pipeline thread started.")
+        lm = threading.Thread(target=_run_login_monitor, daemon=True)
+        lm.start()
+        print("[ATLAS] Login Monitor thread started.")
+    else:
+        print("[ATLAS] Non-Windows environment — pipeline/login monitor threads skipped.")
 
 
 @app.get("/health")

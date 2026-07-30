@@ -8,11 +8,15 @@ joblib
 pandas
 langgraph
 langchain-core
-openai-whisper
 numpy
-
-# Real network capture
 psutil
-scapy
 watchdog
+gunicorn
+
+# Windows-only (skipped on Linux/Render automatically)
 pywin32; sys_platform == "win32"
+
+# Heavy optional deps — install locally for full voice/packet features
+# Uncomment these for local Windows use:
+# openai-whisper
+# scapy

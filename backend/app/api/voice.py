@@ -206,8 +206,12 @@ async def voice_command(file: UploadFile, request: Request):
 
     try:
         text = transcribe(temp_path)
-    finally:
+    except RuntimeError as e:
         os.unlink(temp_path)
+        return JSONResponse(status_code=503, content={"error": str(e)})
+    finally:
+        if os.path.exists(temp_path):
+            os.unlink(temp_path)
 
     intent_data = _classify_intent(text)
     intent = intent_data.get("intent", "unknown")
