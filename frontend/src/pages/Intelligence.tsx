@@ -30,7 +30,7 @@ export default function Intelligence() {
   const filteredEvents = searchQuery
     ? allEvents.filter(e =>
         e.type.includes(searchQuery.toLowerCase()) ||
-        e.source.toLowerCase().includes(searchQuery.toLowerCase())
+        (e.source ?? "").toLowerCase().includes(searchQuery.toLowerCase())
       )
     : allEvents;
 

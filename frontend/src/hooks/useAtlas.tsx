@@ -106,6 +106,7 @@ export interface NetworkBandwidth {
   bytes_sent_per_sec: number; bytes_recv_per_sec: number;
   kb_sent_per_sec: number; kb_recv_per_sec: number;
   mb_sent_total: number; mb_recv_total: number;
+  packets_sent_total?: number; packets_recv_total?: number;
   per_interface: { interface: string; mb_sent: number; mb_recv: number }[];
 }
 export interface NetworkThreat {
